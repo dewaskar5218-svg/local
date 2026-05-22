@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sikkim Fresh Organic</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* HEADER */
+
+header{
+
+background:rgba(0,0,0,0.6);
+padding:15px 25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:28px;
+font-weight:bold;
+color:white;
+
+}
+
+.seller-btn{
+
+background:white;
+color:#0f9d58;
+padding:12px 18px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+
+}
+
+/* HERO */
+
+.hero{
+
+height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+
+}
+
+.hero-content{
+
+max-width:800px;
+color:white;
+
+}
+
+.hero-content h1{
+
+font-size:52px;
+margin-bottom:20px;
+
+}
+
+.hero-content p{
+
+font-size:20px;
+line-height:1.6;
+margin-bottom:20px;
+
+}
+
+.search-bar{
+
+width:100%;
+max-width:600px;
+
+padding:16px;
+border:none;
+border-radius:12px;
+font-size:16px;
+
+}
+
+/* CATEGORY */
+
+.categories{
+
+display:flex;
+overflow-x:auto;
+gap:15px;
+
+padding:20px;
+background:white;
+
+}
+
+.category{
+
+min-width:120px;
+padding:14px;
+background:#e8f5e9;
+border-radius:12px;
+text-align:center;
+font-weight:bold;
+
+}
+
+/* PRODUCTS */
+
+.section-title{
+
+padding:30px 20px 10px;
+font-size:28px;
+
+}
+
+.items-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+
+padding:20px;
+
+}
+
+.card{
+
+background:white;
+border-radius:16px;
+overflow:hidden;
+
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+}
+
+.card img{
+
+width:100%;
+height:220px;
+object-fit:cover;
+
+}
+
+.card-content{
+
+padding:18px;
+
+}
+
+.card-content h3{
+
+margin-bottom:10px;
+font-size:22px;
+
+}
+
+.card-content p{
+
+color:#666;
+line-height:1.5;
+margin-bottom:12px;
+
+}
+
+.price{
+
+font-size:22px;
+font-weight:bold;
+color:#0f9d58;
+
+}
+
+.add-cart{
+
+margin-top:15px;
+width:100%;
+padding:13px;
+
+background:#0f9d58;
+color:white;
+
+border:none;
+border-radius:10px;
+
+font-size:16px;
+cursor:pointer;
+
+}
+
+/* MODALS */
+
+.checkout-modal,
+.seller-modal,
+.checkout-success{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.6);
+
+display:none;
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+
+}
+
+.modal-box{
+
+background:white;
+width:90%;
+max-width:450px;
+
+padding:25px;
+border-radius:15px;
+
+max-height:90vh;
+overflow-y:auto;
+
+}
+
+.modal-box h2{
+
+margin-bottom:15px;
+
+}
+
+.modal-box p{
+
+margin-bottom:15px;
+color:#666;
+
+}
+
+.modal-box input,
+.modal-box textarea{
+
+width:100%;
+padding:14px;
+
+margin-bottom:12px;
+
+border:1px solid #ccc;
+border-radius:10px;
+
+}
+
+.modal-box textarea{
+
+height:100px;
+
+}
+
+.modal-btn{
+
+width:100%;
+padding:14px;
+
+background:#0f9d58;
+color:white;
+
+border:none;
+border-radius:10px;
+
+font-size:16px;
+cursor:pointer;
+
+}
+
+.close-btn{
+
+background:red;
+color:white;
+
+padding:10px 15px;
+border:none;
+border-radius:8px;
+
+margin-bottom:15px;
+cursor:pointer;
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero-content h1{
+
+font-size:34px;
+
+}
+
+.hero-content p{
+
+font-size:16px;
+
+}
+
+header{
+
+padding:15px;
+
+}
+
+.logo{
+
+font-size:22px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Sikkim Fresh Organic
+</div>
+
+<button class="seller-btn" onclick="openSellerModal()">
+Seller Access
+</button>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Fresh Organic Produce From Sikkim
+</h1>
+
+<p>
+Directly sourced from Himalayan villages, local farms and forest growers along the Silk Route of Sikkim.
+</p>
+
+<input
+type="text"
+class="search-bar"
+placeholder="Search organic produce..."
+>
+
+</div>
+
+</section>
+
+<!-- CATEGORY -->
+
+<div class="categories">
+
+<div class="category">Vegetables</div>
+<div class="category">Forest Produce</div>
+<div class="category">Organic</div>
+<div class="category">Honey</div>
+<div class="category">Mushrooms</div>
+<div class="category">Fresh Herbs</div>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<h2 class="section-title">
+Fresh Organic Collection
+</h2>
+
+<div class="items-grid">
+
+<!-- LETTUCE -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1622206151246-1e9e9c3d692f?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Organic Lettuce</h3>
+
+<p>
+Fresh green lettuce grown naturally in cool Himalayan farms without chemicals.
+</p>
+
+<div class="price">
+₹60 / bundle
+</div>
+
+<button
+class="add-cart"
+onclick="openCheckout('Organic Lettuce','₹60 / bundle')"
+>
+Order Now
+</button>
+
+</div>
+</div>
+
+<!-- POTATO -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Mountain Potato</h3>
+
+<p>
+Naturally cultivated potatoes from high altitude farms with rich earthy flavor.
+</p>
+
+<div class="price">
+₹45 / kg
+</div>
+
+<button
+class="add-cart"
+onclick="openCheckout('Mountain Potato','₹45 / kg')"
+>
+Order Now
+</button>
+
+</div>
+</div>
+
+<!-- HONEY -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Wild Forest Honey</h3>
+
+<p>
+Pure raw honey collected from forest regions of East Sikkim.
+</p>
+
+<div class="price">
+₹350 / jar
+</div>
+
+<button
+class="add-cart"
+onclick="openCheckout('Wild Forest Honey','₹350 / jar')"
+>
+Order Now
+</button>
+
+</div>
+</div>
+
+<!-- BAMBOO -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1603048719539-9ecb0d95cace?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Bamboo Shoots</h3>
+
+<p>
+Fresh tender bamboo shoots used in traditional Himalayan cuisine.
+</p>
+
+<div class="price">
+₹120 / pack
+</div>
+
+<button
+class="add-cart"
+onclick="openCheckout('Bamboo Shoots','₹120 / pack')"
+>
+Order Now
+</button>
+
+</div>
+</div>
+
+<!-- FERNS -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Wild Ferns</h3>
+
+<p>
+Seasonal edible forest ferns freshly harvested from local hillsides.
+</p>
+
+<div class="price">
+₹90 / bunch
+</div>
+
+<button
+class="add-cart"
+onclick="openCheckout('Wild Ferns','₹90 / bunch')"
+>
+Order Now
+</button>
+
+</div>
+</div>
+
+<!-- MUSHROOM -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Organic Mushrooms</h3>
+
+<p>
+Fresh naturally grown mushrooms sourced from local growers.
+</p>
+
+<div class="price">
+₹180 / box
+</div>
+
+<button
+class="add-cart"
+onclick="openCheckout('Organic Mushrooms','₹180 / box')"
+>
+Order Now
+</button>
+
+</div>
+</div>
+
+</div>
+
+<!-- CHECKOUT -->
+
+<div class="checkout-modal">
+
+<div class="modal-box">
+
+<button class="close-btn" onclick="closeCheckout()">
+Close
+</button>
+
+<h2>
+Complete Your Order
+</h2>
+
+<p>
+Please provide your delivery details.
+</p>
+
+<input
+type="text"
+id="customer-name"
+placeholder="Full Name"
+>
+
+<input
+type="text"
+id="customer-mobile"
+placeholder="Mobile Number"
+>
+
+<input
+type="text"
+id="customer-area"
+placeholder="Village / Area"
+>
+
+<input
+type="text"
+id="customer-address"
+placeholder="Full Address"
+>
+
+<button
+class="modal-btn"
+onclick="placeOrder(selectedProduct, selectedPrice)"
+>
+Confirm Order
+</button>
+
+</div>
+</div>
+
+<!-- SUCCESS -->
+
+<div class="checkout-success">
+
+<div class="modal-box">
+
+<h2 style="color:#0f9d58;">
+Order Confirmed
+</h2>
+
+<p id="success-message">
+
+</p>
+
+<button
+class="modal-btn"
+onclick="closeSuccessPopup()"
+>
+Back To Homepage
+</button>
+
+</div>
+</div>
+
+<!-- SELLER -->
+
+<div class="seller-modal">
+
+<div class="modal-box">
+
+<button class="close-btn" onclick="closeSellerModal()">
+Close
+</button>
+
+<h2>
+Seller Registration
+</h2>
+
+<p>
+
+Platform access includes:
+<br><br>
+
+• Local seller verification<br>
+• Consent agreement<br>
+• Mobile registration<br>
+• Future platform fee integration
+
+</p>
+
+<input type="text" placeholder="Farm / Business Name">
+
+<input type="text" placeholder="Owner Name">
+
+<input type="text" placeholder="Mobile Number">
+
+<input type="text" placeholder="Village / Area">
+
+<textarea placeholder="Describe your produce"></textarea>
+
+<button class="modal-btn">
+Request Seller Access
+</button>
+
+</div>
+</div>
+
+<script>
+
+let selectedProduct = "";
+let selectedPrice = "";
+
+function openCheckout(product, price){
+
+selectedProduct = product;
+selectedPrice = price;
+
+document.querySelector(".checkout-modal").style.display="flex";
+
+}
+
+function closeCheckout(){
+
+document.querySelector(".checkout-modal").style.display="none";
+
+}
+
+function openSellerModal(){
+
+document.querySelector(".seller-modal").style.display="flex";
+
+}
+
+function closeSellerModal(){
+
+document.querySelector(".seller-modal").style.display="none";
+
+}
+
+function closeSuccessPopup(){
+
+document.querySelector(".checkout-success").style.display="none";
+
+}
+
+// PLACE ORDER
+
+async function placeOrder(productName, productPrice){
+
+const name =
+document.querySelector("#customer-name").value;
+
+const mobile =
+document.querySelector("#customer-mobile").value;
+
+const area =
+document.querySelector("#customer-area").value;
+
+const address =
+document.querySelector("#customer-address").value;
+
+if(
+!name ||
+!mobile ||
+!area ||
+!address
+){
+
+alert("Please fill all delivery details");
+
+return;
+
+}
+
+// SUCCESS MESSAGE
+
+document.querySelector(
+"#success-message"
+).innerHTML =
+
+`
+Thank you <b>${name}</b>.<br><br>
+
+Your order for <b>${productName}</b> has been confirmed successfully.<br><br>
+
+Delivery Area:
+<b>${area}</b><br><br>
+
+Our local seller will contact you shortly on:
+<b>${mobile}</b>
+`;
+
+closeCheckout();
+
+document.querySelector(
+".checkout-success"
+).style.display = "flex";
+
+// DATE & TIME
+
+const now = new Date();
+
+const orderTime = now.toLocaleString();
+
+// WHATSAPP ORDER DETAILS
+
+const ownerNumber = "917001942639";
+
+const message =
+
+`NEW ORDER RECEIVED
+
+PRODUCT:
+${productName}
+
+PRICE:
+${productPrice}
+
+CUSTOMER:
+${name}
+
+MOBILE:
+${mobile}
+
+AREA:
+${area}
+
+ADDRESS:
+${address}
+
+ORDER TIME:
+${orderTime}
+
+SOURCE:
+Sikkim Fresh Organic`;
+
+const whatsappURL =
+
+`https://wa.me/${ownerNumber}?text=${encodeURIComponent(message)}`;
+
+window.open(whatsappURL,"_blank");
+
+}
+
+</script>
+
+</body>
+</html>
